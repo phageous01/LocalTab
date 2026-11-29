@@ -6,7 +6,7 @@ authentication; Git data APIs avoid touching a user's checkout or staging area.
 import base64
 from datetime import datetime, timezone
 import hashlib
-import importlib.util
+import importlib
 import json
 import os
 from pathlib import Path
@@ -179,11 +179,18 @@ class Publisher:
             return {'ready': False, 'error': str(error)}
 
     def load_playwright(self):
-        packages = str(self.local / 'python')
+        # Keep a complete installation with the project, independent of optional
+        # packages in a managed Python runtime. Retain the old location as fallback.
+        preferred = self.local / 'publish-python'
+        packages = str(preferred if preferred.is_dir() else self.local / 'python')
         if Path(packages).is_dir() and packages not in sys.path:
             sys.path.insert(0, packages)
-        if importlib.util.find_spec('playwright') is None:
-            raise PublishError('自动 PDF 需要服务端安装依赖：python -m pip install -r requirements-publish.txt')
+        try:
+            # A top-level namespace can exist even when sync_api is missing or
+            # unreadable. Import the real API and its native dependencies here.
+            return importlib.import_module('playwright.sync_api').sync_playwright
+        except (ImportError, OSError, AttributeError) as error:
+            raise PublishError('自动 PDF 依赖缺失或不可用。请在服务端运行 Setup-Publishing.cmd，然后重启 LocalTab；其他系统请按发布说明重新安装依赖。') from error
 
     def draft_path(self, ident):
         if not re.fullmatch('[a-f0-9]{32}', ident):
@@ -197,8 +204,7 @@ class Publisher:
         return json.loads(path.read_text(encoding='utf-8'))
 
     def render_pdf(self, ident, base_url):
-        self.load_playwright()
-        from playwright.sync_api import sync_playwright
+        sync_playwright = self.load_playwright()
         with sync_playwright() as pw:
             browser = None
             for channel in ['chrome', 'msedge', None]:

@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
 from urllib.parse import quote, unquote
 
@@ -107,6 +108,32 @@ class PublishingTests(unittest.TestCase):
 
     def publish(self):
         return self.publisher.publish(self.ident, 'v1')
+
+    def test_pdf_setup_imports_the_actual_sync_api_from_the_preferred_directory(self):
+        packages = self.root / '.local/publish-python'
+        packages.mkdir()
+        (self.root / '.local/python').mkdir()
+        factory = object()
+        with patch.object(sys, 'path', list(sys.path)), patch('publishing.importlib.import_module', return_value=SimpleNamespace(sync_playwright=factory)) as load:
+            self.assertIs(self.publisher.load_playwright(), factory)
+            self.assertEqual(sys.path[0], str(packages))
+            load.assert_called_once_with('playwright.sync_api')
+
+    def test_pdf_setup_rejects_incomplete_unreadable_or_incompatible_packages(self):
+        for failure in (ModuleNotFoundError("No module named 'playwright.sync_api'"),
+                        ImportError('native extension unavailable'), PermissionError('unreadable')):
+            with self.subTest(failure=failure), patch.object(self.publisher, 'cli'), patch('publishing.importlib.import_module', side_effect=failure):
+                status = self.publisher.status('score-test')
+                self.assertFalse(status['ready'])
+                self.assertIn('Setup-Publishing.cmd', status['error'])
+                self.assertNotIn(str(failure), status['error'])
+
+    def test_pdf_setup_retains_legacy_installations_when_no_preferred_directory_exists(self):
+        packages = self.root / '.local/python'
+        packages.mkdir()
+        with patch.object(sys, 'path', list(sys.path)), patch('publishing.importlib.import_module', return_value=SimpleNamespace(sync_playwright=object())):
+            self.publisher.load_playwright()
+            self.assertEqual(sys.path[0], str(packages))
 
     def test_atomic_publish_updates_both_formats_and_bilingual_catalog(self):
         result = self.publish()

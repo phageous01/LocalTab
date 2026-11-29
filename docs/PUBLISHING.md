@@ -38,7 +38,10 @@ Only the server computer needs these dependencies; LAN clients use their browser
 
 1. Install [GitHub CLI](https://cli.github.com/) and authenticate with `gh auth login`.
    The account must be able to write contents to the target repository and branch.
-2. Install the PDF dependency into the **same Python environment that runs LocalTab**:
+2. On Windows, run **Setup-Publishing.cmd** in the LocalTab folder. It uses the
+   same Python selection as Start.cmd and installs a complete, project-local set
+   of PDF dependencies in `.local/publish-python`.
+   On other systems, install into the **same Python environment that runs LocalTab**:
 
    ```sh
    python -m pip install -r requirements-publish.txt
@@ -63,10 +66,17 @@ Only the server computer needs these dependencies; LAN clients use their browser
 
 5. Restart LocalTab. Click **Publish** on a score to verify setup.
 
-Use `python3` or `py -3` instead of `python` where appropriate. On a machine where
-global package installation is undesirable, `python -m pip install --target
-.local/python -r requirements-publish.txt` is also supported. Keep that directory
-specific to the Python version used by the server.
+Use `python3` or `py -3` instead of `python` where appropriate. A project-local
+installation is also supported: `python -m pip install --upgrade --target
+.local/publish-python -r requirements-publish.txt`. When running the Playwright
+CLI with this installation, set `PYTHONPATH` to `.local/publish-python` first.
+Reinstall after changing the server's Python version. The legacy `.local/python`
+location is used only when `.local/publish-python` does not exist.
+
+If PDF preparation reports missing or unavailable dependencies, run
+**Setup-Publishing.cmd** again (or repeat the project-local install above), then
+stop and restart the running server. The setup check imports the actual PDF API,
+so an incomplete or unreadable package no longer appears ready.
 
 Normal GitHub CLI configuration and `GH_CONFIG_DIR` are supported. A locally
 installed CLI at `.local/tools/gh/bin/gh.exe` and configuration at

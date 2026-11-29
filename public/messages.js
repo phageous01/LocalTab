@@ -425,7 +425,7 @@ export const messages = {
   "GitHub 请求失败（{0}）。请检查服务端 gh 登录、仓库权限或网络后重试。": "GitHub request failed ({0}). Check the server's gh login, repository permissions and network, then retry.",
   "GitHub 请求失败（": "GitHub request failed (",
   "）。请检查服务端 gh 登录、仓库权限或网络后重试。": "). Check the server's gh login, repository permissions and network, then retry.",
-  "自动 PDF 需要服务端安装依赖：python -m pip install -r requirements-publish.txt": "Automatic PDF export requires server dependencies: python -m pip install -r requirements-publish.txt",
+  "自动 PDF 依赖缺失或不可用。请在服务端运行 Setup-Publishing.cmd，然后重启 LocalTab；其他系统请按发布说明重新安装依赖。": "PDF dependencies are missing or unavailable. Run Setup-Publishing.cmd on the server, then restart LocalTab. On other systems, reinstall dependencies as described in the publishing guide.",
   "发布预览编号无效。": "Invalid publication preview ID.",
   "发布预览不存在，请重新生成。": "The publication preview is missing. Generate it again.",
   "当前 PDF 发布支持单乐器乐谱；请先导出所需分谱。": "PDF publishing currently supports single-instrument scores. Export the required part first.",

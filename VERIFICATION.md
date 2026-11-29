@@ -179,3 +179,33 @@ listening test. The probe is test-only and is not shipped in the app.
 和结束事件，涵盖单音、两位数和弦音、工具栏／键盘添加倚音及修改品位。删除没有产生新音。
 选择本地录音、选择合成预览并设为 0.50× 时均可试听，整曲保持暂停且练习起点不变。
 测试录音为 WAV，本轮没有单独测试 MP3 解码或物理扬声器听感；检测面板仅用于测试，不随应用发布。
+
+## PDF dependency recovery and favicon / PDF 依赖修复与网页图标
+
+**88 JavaScript tests and 31 Python HTTP/publishing tests passed.** New regressions
+require importing the actual synchronous PDF API, report missing/unreadable/native
+dependency failures as actionable setup errors, and cover preferred versus legacy
+project-local dependency paths.
+
+A complete dependency installation in `.local/publish-python` replaced an
+unreadable legacy installation for the running services. An actual 84-measure
+bass score generated a 10-page A4 PDF through the publication preparation endpoint;
+all pages were rendered and visually inspected. The restarted production service
+also reached the browser's preview-ready state with its publish button enabled.
+Only local previews were generated; this verification did not commit a score to
+GitHub. All five existing local service ports reported PDF readiness.
+
+The editor and print page now declare SVG and multi-size ICO favicons plus a PNG
+touch icon, retaining the app's dark-green natural-sign mark. HTTP checks returned
+200 with the expected MIME types for all three assets; the vector and raster
+artwork and the editor's icon links were inspected.
+
+**88 项 JavaScript 与 31 项 Python HTTP/发布测试通过。** 新增回归验证要求实际导入
+同步 PDF 接口，覆盖子模块缺失、目录不可读取、原生依赖不可用时的可操作提示，以及新旧
+项目内依赖目录的选择。完整依赖重新安装到 `.local/publish-python`，替代不可读取的旧安装。
+
+通过真实发布预览接口生成一首 84 小节贝斯谱的 10 页 A4 PDF，并渲染检查了全部页面。
+重启后的正式服务在浏览器中显示预览就绪、发布按钮可用；五个现有服务端口均报告 PDF 就绪。
+本轮仅生成本地预览，没有向 GitHub 提交乐谱。编辑器和打印页均声明了 SVG、多尺寸 ICO
+及 PNG 触屏图标，沿用深绿色还原记号；三种资源的 HTTP 状态与 MIME 类型正确，已检查
+矢量／位图外观及页面图标链接。

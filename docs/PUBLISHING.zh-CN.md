@@ -33,7 +33,9 @@ MusicXML、PDF 和目录通过**同一次提交**更新。MP3 和私人项目元
 
 1. 安装 [GitHub CLI](https://cli.github.com/)，执行 `gh auth login` 登录。
    该账号需要对目标仓库及分支拥有内容写入权限。
-2. 在**运行 LocalTab 的同一个 Python 环境**安装 PDF 依赖：
+2. Windows 用户运行 LocalTab 目录中的 **Setup-Publishing.cmd**。
+   它与 Start.cmd 使用相同的 Python 选择方式，将完整 PDF 依赖安装到项目内的
+   `.local/publish-python`。其他系统可在**运行 LocalTab 的同一个 Python 环境**安装：
 
    ```sh
    python -m pip install -r requirements-publish.txt
@@ -58,9 +60,14 @@ MusicXML、PDF 和目录通过**同一次提交**更新。MP3 和私人项目元
 
 5. 重启 LocalTab，打开乐谱并点击 **发布**。
 
-根据环境将 `python` 换为 `python3` 或 `py -3`。如果不想全局安装依赖，
-也支持 `python -m pip install --target .local/python -r requirements-publish.txt`；
-该目录中的依赖应与服务端实际使用的 Python 版本一致。
+根据环境将 `python` 换为 `python3` 或 `py -3`。也支持在项目内安装：
+`python -m pip install --upgrade --target .local/publish-python -r requirements-publish.txt`。
+使用这种安装方式运行 Playwright 命令前，先将 `PYTHONPATH` 设为 `.local/publish-python`。
+更换服务端 Python 版本后应重新安装。仅在新目录不存在时，才兼容旧的 `.local/python` 目录。
+
+若 PDF 预览提示依赖缺失或不可用，重新运行 **Setup-Publishing.cmd**（其他系统重跑上述
+项目内安装命令），然后停止并重启正在运行的服务。检查现在会实际导入 PDF 接口，
+不会再把内容不完整或不可读取的安装误判为可用。
 
 程序支持常规 GitHub CLI 配置及 `GH_CONFIG_DIR`，也会识别
 `.local/tools/gh/bin/gh.exe` 和 `.local/github-cli/` 内的本地安装与登录配置。
