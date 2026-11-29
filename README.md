@@ -239,6 +239,11 @@ as “pick” or “clean”; it does not apply an audio effect. Enter tuning fr
 thickest/lowest string to the thinnest/highest, e.g. `B0 E1 A1 D2 G2`, and choose
 whether to preserve frets or sounding pitches.
 
+When preserving pitches, notes on strings whose open pitch has not changed keep
+their exact string and fret. Only notes on retuned or removed strings may be
+reassigned. If no valid fingering respects those constraints, the change is
+refused and the score stays intact.
+
 ## Synchronization algorithm
 
 | Points for the selected recording | Cursor timing |

@@ -214,6 +214,41 @@ test("retuning preserves all chord pitches on distinct strings and refuses impos
   );
   assert.equal(d.serialize(), before);
 });
+test("pitch-preserving retuning locks unchanged strings including tied chord tones", () => {
+  const d = fresh();
+  em(d);
+  em(d, 1);
+  d.toggleTie(0, 0, 5);
+  const unchanged = () => d.notes.flatMap((b) => b.tones)
+    .filter((t) => t.string !== 6)
+    .map((t) => [t.string, t.fret, t.midi, t.tieStart, t.tieStop]);
+  const before = unchanged();
+  d.setTuning(["D2", "A2", "D3", "G3", "B3", "E4"], "pitch");
+  assert.deepEqual(unchanged(), before);
+  assert.equal(d.tone(0, 0, 6).fret, 2);
+  integrity(d);
+});
+test("retuning refuses to move an unchanged string to make room for a changed string", () => {
+  const d = fresh();
+  d.setFret(0, 0, 6, 5); // A2 can only move to string 5 after raising string 6.
+  d.setFret(0, 0, 5, 5); // D3 could move to string 4, but string 5 is unchanged.
+  const before = d.serialize();
+  assert.throws(
+    () => d.setTuning(["E3", "A2", "D3", "G3", "B3", "E4"], "pitch"),
+    /不同弦/,
+  );
+  assert.equal(d.serialize(), before);
+});
+test("a changed string may move to a free string without moving existing fingering", () => {
+  const d = fresh();
+  d.setFret(0, 0, 6, 5);
+  d.setFret(0, 0, 4, 2);
+  d.setTuning(["E3", "A2", "D3", "G3", "B3", "E4"], "pitch");
+  assert.equal(d.tone(0, 0, 5).fret, 0);
+  assert.equal(d.tone(0, 0, 5).midi, 45);
+  assert.equal(d.tone(0, 0, 4).fret, 2);
+  integrity(d);
+});
 test("time signatures and structural edits preserve chords without multiplying elapsed time", () => {
   const d = fresh();
   em(d, 3);

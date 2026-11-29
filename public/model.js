@@ -594,7 +594,11 @@ export class ScoreDocument {
             throw Error(tr("已有音符位于将被移除的弦上；请选择保留音高"));
           return [{ string: e.string, fret: e.fret }];
         }
-        const previous = this.adjacentTone(e, -1),
+        const unchanged =
+            e.string <= tuning.length &&
+            tuning[tuning.length - e.string] ===
+              this.tuning[this.tuning.length - e.string],
+          previous = this.adjacentTone(e, -1),
           fixed =
             e.tieStop && previous?.tieStart && previous.midi === e.midi
               ? assigned.get(previous.el)
@@ -608,6 +612,7 @@ export class ScoreDocument {
             (x) =>
               x.fret >= 0 &&
               x.fret <= 36 &&
+              (!unchanged || (x.string === e.string && x.fret === e.fret)) &&
               (!fixed || x.string === fixed.string),
           )
           .sort(
@@ -632,7 +637,7 @@ export class ScoreDocument {
       };
       if (!assign(0))
         throw Error(
-          tr("新调弦无法把和弦的所有音放在不同弦上，请保留品位或使用更多/更低的弦"),
+          tr("新调弦无法在保留未变弦指法的同时，把所有音放在不同弦上；未修改乐谱。请调整调弦或选择保留品位"),
         );
       beat.tones.forEach((e, i) => {
         const c = result[i];

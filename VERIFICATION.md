@@ -223,3 +223,15 @@ The original score was not edited during verification.
 和点击 Apply 均将第 25 小节从 4/4 改为 5/4；撤销恢复 4/4，保存重开仍为 5/4。
 已检查保存的 MusicXML，相邻小节拍号保持原值（24：4/4，26：5/4，27：4/4）。
 浏览器中确认了中英文按钮文字和 Enter 提示；验证没有修改原曲谱。
+
+## Retuning with fixed unaffected fingering / 调弦保留未变弦指法
+
+**91 JavaScript tests passed.** Three new regressions cover unchanged chord
+strings and ties, atomic rejection when reassignment would displace an unchanged
+string, and reassignment to a free string. The conflict regression failed against
+the previous implementation and passes with strict fingering preservation.
+Successful changes also round-trip through MusicXML and the alphaTab importer.
+
+**91 项 JavaScript 测试通过。** 新增 3 项回归覆盖未改调弦的和弦音与延音线、
+必须挪动未变弦指法时整次拒绝，以及变更弦音符移到空闲弦。冲突用例在旧实现下失败，
+锁定原指法后通过；成功修改还验证了 MusicXML 往返与 alphaTab 导入。

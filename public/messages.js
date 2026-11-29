@@ -209,7 +209,7 @@ export const messages = {
   "当前原型拆分最小到三十二分音符": "This split operation supports durations down to a thirty-second note",
   "请选择4、5或6弦": "Choose 4, 5 or 6 strings",
   "已有音符位于将被移除的弦上；请选择保留音高": "Notes exist on a string that would be removed; choose Keep pitches",
-  "新调弦无法把和弦的所有音放在不同弦上，请保留品位或使用更多/更低的弦": "The new tuning cannot place every chord tone on a separate string. Keep frets or use more/lower strings.",
+  "新调弦无法在保留未变弦指法的同时，把所有音放在不同弦上；未修改乐谱。请调整调弦或选择保留品位": "The new tuning cannot place all notes on separate strings while keeping fingering on unchanged strings. The score was not changed. Adjust the tuning or choose to keep frets.",
   "同步点必须是列表": "Sync points must be a list",
   "同步点必须是非负数": "Sync points must contain nonnegative numbers",
   "同步点的乐谱位置和录音时间都必须递增": "Score positions and recording times must both increase",
