@@ -209,3 +209,17 @@ artwork and the editor's icon links were inspected.
 本轮仅生成本地预览，没有向 GitHub 提交乐谱。编辑器和打印页均声明了 SVG、多尺寸 ICO
 及 PNG 触屏图标，沿用深绿色还原记号；三种资源的 HTTP 状态与 MIME 类型正确，已检查
 矢量／位图外观及页面图标链接。
+
+## Explicit meter application / 明确拍号应用操作
+
+**88 JavaScript tests passed.** In an isolated copy of the reported 80-measure
+score, both Enter in the numerator field and clicking Apply changed measure 25
+from 4/4 to 5/4. Undo restored 4/4; saving and reloading retained 5/4. The saved
+MusicXML retained the neighboring meters (24: 4/4, 26: 5/4, 27: 4/4). Chinese
+and English button labels and the Enter tooltip were checked in the browser.
+The original score was not edited during verification.
+
+**88 项 JavaScript 测试通过。** 在问题曲谱的隔离副本中，拍号分子输入框按 Enter
+和点击 Apply 均将第 25 小节从 4/4 改为 5/4；撤销恢复 4/4，保存重开仍为 5/4。
+已检查保存的 MusicXML，相邻小节拍号保持原值（24：4/4，26：5/4，27：4/4）。
+浏览器中确认了中英文按钮文字和 Enter 提示；验证没有修改原曲谱。

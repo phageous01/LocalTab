@@ -643,6 +643,17 @@ h2 {
   font-weight: 400;
   white-space: nowrap;
 }
+.tool-button.text-action {
+  min-width: 64px;
+  color: var(--teal);
+  border-color: #b1d4c6;
+  background: var(--mint);
+}
+.tool-button.text-action .tool-symbol {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+}
 .tool-button[aria-pressed="true"] {
   color: var(--teal);
   border-color: #b1d4c6;

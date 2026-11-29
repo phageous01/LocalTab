@@ -197,7 +197,9 @@ MusicXML 以 [`<grace>`](https://www.w3.org/2021/06/musicxml40/musicxml-referenc
 | `Ctrl/Cmd+S` | 保存 |
 | `Ctrl/Cmd+Z`、`Ctrl/Cmd+Shift+Z` | 撤销 / 重做 |
 
-**小节** 工具栏可修改拍号和速度。**文字 / 音色** 可写入 pick、clean 等谱面标记，
+**小节** 工具栏可修改拍号和速度。修改拍号后点击 **Apply（应用拍号）**，
+也可以在拍号分子输入框中按 **Enter**。应用范围可选“仅当前小节”或“直到下一拍号”。
+**文字 / 音色** 可写入 pick、clean 等谱面标记，
 不会给录音应用音效。调弦从粗弦到细弦输入，如 `B0 E1 A1 D2 G2`，
 并选择保持品位或保持实际音高。
 

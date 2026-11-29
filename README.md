@@ -231,7 +231,10 @@ replacement modes; protected mode refuses to overwrite following notes.
 | `Ctrl/Cmd+S` | Save |
 | `Ctrl/Cmd+Z`, `Ctrl/Cmd+Shift+Z` | Undo / redo |
 
-Use **Measure** for meter and tempo. **Text / Tone** adds printed text such
+Use **Measure** for meter and tempo. After editing the time signature, click
+**Apply**, or press **Enter** in the numerator field. Choose whether the change
+applies only to the current measure or through to the next time signature.
+**Text / Tone** adds printed text such
 as “pick” or “clean”; it does not apply an audio effect. Enter tuning from the
 thickest/lowest string to the thinnest/highest, e.g. `B0 E1 A1 D2 G2`, and choose
 whether to preserve frets or sounding pitches.

@@ -309,17 +309,26 @@ export function createToolbar(host, hooks) {
   time.innerHTML =
     '<label class="tool-field">拍号<span class="fraction-input"><input type="number" id="timeBeats" aria-label="拍号分子" min="1" max="32" value="4"><span>/</span><select id="timeUnit" aria-label="拍号分母"><option>1</option><option>2</option><option selected>4</option><option>8</option><option>16</option></select></span></label><label class="tool-field">应用范围<select id="timeScope"><option value="current">仅当前小节</option><option value="following">直到下一拍号</option></select></label><label class="trim-label"><input id="trimTime" type="checkbox">截去超出内容（可撤销）</label>';
   panel("measures").append(time);
-  btn("measures", "应用拍号", "𝄴", () =>
-    hooks.structure((m, a) =>
-      m.setTimeSignature(
-        a,
-        Number(host.querySelector("#timeBeats").value),
-        Number(host.querySelector("#timeUnit").value),
-        host.querySelector("#timeScope").value,
-        host.querySelector("#trimTime").checked,
-      ),
-    ),
+  const applyTimeButton = btn(
+    "measures",
+    "应用拍号",
+    "Apply",
+    () => {
+      const beats = Number(host.querySelector("#timeBeats").value),
+        unit = Number(host.querySelector("#timeUnit").value),
+        scope = host.querySelector("#timeScope").value,
+        trim = host.querySelector("#trimTime").checked;
+      hooks.structure((m, a) => m.setTimeSignature(a, beats, unit, scope, trim));
+    },
+    "应用拍号 · Enter",
   );
+  applyTimeButton.classList.add("text-action");
+  host.querySelector("#timeBeats").addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" || event.isComposing) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (!event.repeat) applyTimeButton.click();
+  });
   const tempo = document.createElement("label");
   tempo.className = "tool-field";
   tempo.innerHTML =

@@ -173,6 +173,7 @@ export const messages = {
   "删除小节": "Delete measure",
   "删除当前小节，可撤销 · Ctrl+Backspace": "Delete the current measure; undo available · Ctrl+Backspace",
   "应用拍号": "Apply meter",
+  "应用拍号 · Enter": "Apply meter · Enter",
   "写入速度": "Set tempo",
   "写入文字": "Add text",
   "移除文字": "Remove text",
