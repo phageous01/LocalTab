@@ -127,6 +127,8 @@ function setDurationNode(n, q) {
 function restNodes(doc, q) {
   const result = [];
   for (const d of durations) {
+    // Generated padding must not opt the user into dotted note entry.
+    if (d[2]) continue;
     while (q >= d[0] - 0.000001) {
       const n = doc.createElement("note");
       add(n, "rest");

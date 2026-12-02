@@ -212,6 +212,10 @@ preserved on export.
 Click TAB or the toolbar first to focus it. Duration editing offers protected and
 replacement modes; protected mode refuses to overwrite following notes.
 
+Automatic padding uses undotted rests. Paste boundaries split durations into
+undotted values (tied for sustained notes). Add dots explicitly with the dot
+button; existing dots on intact imported or copied notes are preserved.
+
 | Key | Action |
 | --- | --- |
 | `0`–`9` | Enter fret; consecutive digits form a number |

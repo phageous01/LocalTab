@@ -208,20 +208,19 @@ export function readNotes(text) {
 }
 
 // A paste may end inside a note, or cross a bar line. Express the resulting
-// durations as ordinary/dotted/triplet notes instead of changing bar lengths.
+// durations without introducing dots; intact source notes retain their notation.
 function rhythmChunks(length, preferredTuplet = false) {
   const choices = [];
   for (const triplet of preferredTuplet ? [true, false] : [false, true])
-    for (const [type, q] of Object.entries(NOTE_VALUES))
-      for (const dots of [0, 1, 2]) {
-        const value = q * (2 - 2 ** -dots) * (triplet ? 2 / 3 : 1) * 480;
-        if (
-          Number.isInteger(value) &&
-          value <= length &&
-          !choices.some((c) => c.ticks === value)
-        )
-          choices.push({ ticks: value, type, dots, triplet });
-      }
+    for (const [type, q] of Object.entries(NOTE_VALUES)) {
+      const value = q * (triplet ? 2 / 3 : 1) * 480;
+      if (
+        Number.isInteger(value) &&
+        value <= length &&
+        !choices.some((c) => c.ticks === value)
+      )
+        choices.push({ ticks: value, type, dots: 0, triplet });
+    }
   const exact = choices.find((c) => c.ticks === length);
   if (exact) return [exact];
   if (length > 61440 || length % 5)

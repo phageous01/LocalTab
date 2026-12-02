@@ -107,6 +107,27 @@ test("triplet copy survives and a partial destination note keeps its remaining d
   integrity(target);
 });
 
+test("paste boundaries use tied plain values while intact explicit dots survive", () => {
+  const source = fresh();
+  source.setFret(0, 0, 1, 3);
+  source.editDuration(0, 0, "16th");
+  const target = fresh();
+  target.setFret(0, 0, 2, 8);
+  pasteNotes(target, 0, copyNotes(source, 0));
+  assert.deepEqual(target.measures[0].notes.slice(0, 3).map(n => n.duration), [0.25, 0.5, 0.25]);
+  assert(target.measures[0].notes.every(n => n.dots === 0));
+  assert.equal(target.event(0, 1).fret, 8);
+  assert.equal(target.event(0, 2).fret, 8);
+  assert(target.event(0, 1).tieStart);
+  assert(target.event(0, 2).tieStop);
+  integrity(target);
+  source.toggleDots(0, 0);
+  const dottedTarget = fresh();
+  pasteNotes(dottedTarget, 0, copyNotes(source, 0));
+  assert.equal(dottedTarget.event(0, 0).dots, 1);
+  assert(dottedTarget.measures[0].notes.slice(1).every(n => n.dots === 0));
+  integrity(dottedTarget);
+});
 test("connections keep internal endpoints, omit external endpoints and use independent numbers", () => {
   const d = fresh();
   d.setFret(0, 0, 1, 3);

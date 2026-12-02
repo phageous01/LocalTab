@@ -75,6 +75,27 @@ test("duration replacement and dots keep measure total, with explicit protected 
     2,
   );
 });
+test("shortening to a sixteenth pads with plain rests, including subsequent fret entry", () => {
+  const d = fresh();
+  d.setFret(0, 0, 4, 3);
+  d.editDuration(0, 0, "16th");
+  assert.deepEqual(d.measures[0].notes.slice(0, 3).map(n => [n.type, n.dots, n.duration]),
+    [["16th", 0, 0.25], ["eighth", 0, 0.5], ["16th", 0, 0.25]]);
+  d.setFret(0, 1, 4, 5);
+  assert.equal(d.event(0, 1).dots, 0);
+  assert.equal(d.event(0, 1).duration, 0.5);
+  integrity(d);
+  assert(imported(d).tracks[0].staves[0].bars[0].voices[0].beats.every(b => b.dots === 0));
+});
+test("automatic rest padding never introduces dots for any supported duration", () => {
+  for (const type of ["half", "quarter", "eighth", "16th", "32nd", "64th"]) {
+    const d = fresh();
+    d.editDuration(0, 0, "whole");
+    d.editDuration(0, 0, type);
+    assert(d.measures[0].notes.every(n => n.dots === 0));
+    integrity(d);
+  }
+});
 test("hammer-on, pull-off, slide and slur persist paired endpoints", () => {
   for (const tag of ["hammer-on", "pull-off", "slide", "slur"]) {
     const d = fresh();

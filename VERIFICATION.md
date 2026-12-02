@@ -235,3 +235,17 @@ Successful changes also round-trip through MusicXML and the alphaTab importer.
 **91 项 JavaScript 测试通过。** 新增 3 项回归覆盖未改调弦的和弦音与延音线、
 必须挪动未变弦指法时整次拒绝，以及变更弦音符移到空闲弦。冲突用例在旧实现下失败，
 锁定原指法后通过；成功修改还验证了 MusicXML 往返与 alphaTab 导入。
+
+## Undotted automatic padding / 自动补齐不加附点
+
+**94 JavaScript tests passed.** Regressions cover shortening a quarter note to
+a sixteenth, entering a fret on the generated remainder, all supported plain
+duration choices, and paste boundaries with tied undotted tails. Explicitly
+chosen dots survive intact copying. MusicXML round-trip and alphaTab import
+checks verify rhythm totals and notation. The reported measure 46 was inspected
+in Chrome without editing the user's score.
+
+**94 项 JavaScript 测试通过。** 回归覆盖四分改十六分、在补齐休止符上输入品位、
+各普通音值与粘贴边界的无附点延音拆分；手动选择的附点在完整复制后保留。
+验证了 MusicXML 往返及 alphaTab 导入的总时长和记谱。在 Chrome 查看了问题所在的
+第 46 小节，没有修改用户曲谱。
