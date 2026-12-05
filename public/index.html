@@ -217,8 +217,8 @@
                 hidden
               />
               <button id="quickSync" class="text-button">＋ 添加同步点</button>
-              <button id="toggleSync" class="text-button">
-                同步点 <span id="anchorCount"></span> ▾
+              <button id="toggleSync" class="text-button" type="button" aria-controls="syncPanel" aria-expanded="false">
+                同步点 <span id="anchorCount"></span> <span id="syncChevron" aria-hidden="true">▾</span>
               </button>
               <button
                 id="toggleWaveform"
@@ -245,14 +245,20 @@
         <section id="syncPanel" class="sync-panel" hidden>
           <div class="panel-title">
             <h2>录音与乐谱对齐</h2>
-            <button id="addAnchor">＋ 固定当前时间，选择小节</button>
+            <div class="sync-panel-actions">
+              <button id="addAnchor">＋ 固定当前时间，选择小节</button>
+              <button id="collapseSync" type="button" aria-controls="syncPanel">收起 ▴</button>
+            </div>
           </div>
+          <div id="anchorRows" tabindex="0" role="region" aria-label="同步点列表"></div>
+          <details class="sync-options">
+            <summary>同步说明与批量调整</summary>
+            <div class="sync-options-body">
           <p class="muted small">
             每个录音独立保存。零个同步点时按谱面速度预估，一个点校准偏移，多个点分段校准。
             拍位以四分音符为单位，支持小数；最后一小节之后的第 1
             拍代表乐谱结束。
           </p>
-          <div id="anchorRows"></div>
           <div class="sync-footer">
             <select id="copyFrom" aria-label="复制哪个录音的同步点"></select
             ><button id="copyAnchors">复制同步点</button
@@ -268,6 +274,8 @@
               ms</label
             ><button id="shiftAnchors">应用</button>
           </div>
+            </div>
+          </details>
         </section>
         <section
           id="editToolbar"

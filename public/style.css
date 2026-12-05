@@ -768,8 +768,60 @@ h2 {
   background: #f9fcf8;
   border: 1px solid #cbdcd0;
   border-radius: 10px;
-  padding: 18px 20px;
-  margin-bottom: 22px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  max-height: min(320px, 38dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.sync-panel > .panel-title {
+  position: sticky;
+  top: -10px;
+  z-index: 1;
+  background: #f9fcf8;
+  padding: 4px 0;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sync-panel h2 {
+  margin: 0;
+  font-size: 14px;
+}
+.sync-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#anchorRows {
+  max-height: min(144px, 18dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+#anchorRows:focus-visible {
+  outline: 2px solid #5cac94;
+  outline-offset: -2px;
+}
+.sync-options {
+  margin-top: 6px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+}
+.sync-options > summary {
+  padding: 8px 0 2px;
+  cursor: pointer;
+  color: var(--teal);
+}
+.sync-options-body {
+  max-height: 160px;
+  overflow: auto;
+}
+.sync-options .sync-footer {
+  margin-top: 6px;
+  padding-top: 6px;
+}
+#anchorRows .anchor-row {
+  min-width: 520px;
 }
 .sync-popover {
   position: fixed;

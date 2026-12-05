@@ -1179,6 +1179,11 @@ function qLocation(q) {
 function locationQ(measure, beat) {
   return locationToQ(model, measure, beat);
 }
+function setSyncPanelExpanded(expanded) {
+  $("syncPanel").hidden = !expanded;
+  $("toggleSync").setAttribute("aria-expanded", String(expanded));
+  $("syncChevron").textContent = expanded ? "▴" : "▾";
+}
 function updateSync() {
   const r = recording();
   $("anchorCount").textContent = r ? `· ${r.anchors.length}` : "";
@@ -1194,7 +1199,7 @@ function updateSync() {
     : tr("按乐谱速度合成播放 · 无需录音文件");
   $("trackNote").title = r?.note || "";
   if (!r) {
-    $("syncPanel").hidden = true;
+    setSyncPanelExpanded(false);
     $("anchorRows").replaceChildren();
     return;
   }
@@ -1816,7 +1821,11 @@ function setup() {
   $("addBar").onclick = () =>
     structuralEdit((m) => m.insertMeasure(m.measures.length));
   $("toggleSync").onclick = () =>
-    ($("syncPanel").hidden = !$("syncPanel").hidden);
+    setSyncPanelExpanded($("syncPanel").hidden);
+  $("collapseSync").onclick = () => {
+    setSyncPanelExpanded(false);
+    $("toggleSync").focus({ preventScroll: true });
+  };
   $("addAnchor").onclick = () => openSyncPoint();
   $("quickSync").onclick = () => openSyncPoint();
   $("syncCancel").onclick = closeSyncPoint;
@@ -2068,7 +2077,6 @@ function setup() {
     } finally {
       if (added.length) {
         await switchRecording(added[0], 0);
-        $("syncPanel").hidden = false;
       }
       audioImportBusy = false;
       syncLocks();
@@ -2115,7 +2123,7 @@ function setup() {
     if (!model) return;
     if (
       $("publishDialog").open || $("partDialog").open ||
-      e.target.closest("#toggleSidebar,#toggleWaveform")
+      e.target.closest("#toggleSidebar,#toggleWaveform,#toggleSync,#collapseSync,#anchorRows,.sync-options > summary")
     )
       return;
     const field = e.target.closest(

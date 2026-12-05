@@ -118,7 +118,9 @@ it does not run this Python service.
    Selecting a different measure in this dialog does not move the timestamp.
 4. Add a second point later, then more where the performance drifts. Click
    **Show waveform**, then click a point on the timeline to edit it or drag it to
-   fine-tune time. Open **Sync points** to copy points from another recording or
+   fine-tune time. **Sync points** opens a height-limited, scrollable list; use
+   **Collapse** in the panel to give the space back to the score. Expand
+   **Sync help and batch adjustments** to copy points from another recording or
    shift all timestamps by milliseconds. Calibrate each MP3 separately; copied
    points are a starting point.
 5. Click a TAB position, select the string with **↑/↓**, and type a fret number.
