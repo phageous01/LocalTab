@@ -1,5 +1,8 @@
 // Chinese source messages are the stable keys; values are their English translations.
 export const messages = {
+  "音符选区无效": "Invalid note selection",
+  "删除音符": "Delete notes",
+  "有选区时删除全部选中音符；否则只删除当前弦的音 · Delete": "Delete all selected notes, or the current string's note when there is no selection · Delete",
   "空格起点：第 1 小节": "Space start: measure 1",
   "空格起点：第 {0} 小节": "Space start: measure {0}",
   "空格从练习起点的小节头重播；播放按钮从暂停小节的小节头继续。": "Space restarts at the practice measure; the play button resumes from the paused measure's beginning.",

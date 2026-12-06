@@ -105,10 +105,10 @@ export function createToolbar(host, hooks) {
   );
   btn(
     "notes",
-    "删当前音",
+    "删除音符",
     "⌫",
-    () => exec((m, a, b, string) => m.removeTone(a, b, string)),
-    "只删除当前弦的音；其他和弦音保留 · Delete",
+    () => hooks.deleteNotes(),
+    "有选区时删除全部选中音符；否则只删除当前弦的音 · Delete",
   );
   btn(
     "notes",

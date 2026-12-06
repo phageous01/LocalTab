@@ -117,6 +117,23 @@ function copySelectedNotes() {
     return null;
   }
 }
+function deleteSelectedNotes() {
+  if (!model) return;
+  if (rangeStart != null) {
+    mutate(() => {
+      const { first, last } = selectedRange();
+      const result = model.clearRange(first, last);
+      rangeStart = result.first === result.last ? null : result.first;
+      const end = model.notes[result.last];
+      mi = end.mi;
+      ni = end.ni;
+      keyDigits = "";
+      keyTime = 0;
+    });
+  } else if (model.tone(mi, ni, selectedString)) {
+    mutate(() => model.removeTone(mi, ni, selectedString));
+  }
+}
 function pasteSelectedNotes(text) {
   if (!model) return;
   let result;
@@ -1717,6 +1734,7 @@ function setup() {
     state: () => ({ model, mi, ni, selectedString, rangeStart }),
     run: mutate,
     focus: focusEditor,
+    deleteNotes: deleteSelectedNotes,
     structure: structuralEdit,
     position: (m, n) => {
       mi = m;
@@ -2280,8 +2298,7 @@ function setup() {
     }
     if (["Delete", "Backspace"].includes(e.key)) {
       e.preventDefault();
-      if (model.tone(mi, ni, selectedString))
-        mutate(() => model.removeTone(mi, ni, selectedString));
+      deleteSelectedNotes();
     }
   });
   window.addEventListener("beforeunload", (e) => {

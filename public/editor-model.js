@@ -293,6 +293,33 @@ export class ScoreDocument extends BasicScoreDocument {
     this.disconnect(tone);
     super.removeTone(mi, ni, string);
   }
+  clearRange(first, last) {
+    this.requireEdit();
+    if (!Number.isInteger(first) || !Number.isInteger(last) ||
+        Math.min(first, last) < 0 || Math.max(first, last) >= this.notes.length)
+      throw Error(tr("音符选区无效"));
+    [first, last] = [Math.min(first, last), Math.max(first, last)];
+    const selected = this.notes.slice(first, last + 1);
+    // Disconnect both endpoints before removing XML, including connections on
+    // chord tones and connections crossing the selection boundary.
+    for (const beat of selected) if (!beat.rest) this.disconnect(beat);
+    for (const beat of selected) {
+      if (beat.grace) {
+        for (const tone of beat.tones) tone.el.parentNode.removeChild(tone.el);
+      } else if (!beat.rest) {
+        const tuplets = all(beat.el, "tuplet").map((n) => n.cloneNode(true));
+        for (const tone of beat.tones.slice(1)) tone.el.parentNode.removeChild(tone.el);
+        for (const tag of ["pitch", "unpitched", "notehead", "accidental", "notations", "tie", "play", "lyric"])
+          remove(beat.el, tag);
+        add(beat.el, "rest");
+        for (const mark of tuplets) notations(beat.el).appendChild(mark);
+      }
+    }
+    this.refresh();
+    const retained = selected.filter((beat) => !beat.grace).length;
+    const start = Math.min(first, this.notes.length - 1);
+    return { first: start, last: Math.min(start + Math.max(0, retained - 1), this.notes.length - 1) };
+  }
   split(mi, ni) {
     const e = this.event(mi, ni);
     if (e.grace) throw Error(tr("倚音不占小节时值；可再次添加倚音"));
